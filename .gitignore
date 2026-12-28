@@ -1,0 +1,13 @@
+# Created on the server by the installer / at runtime. Never commit these:
+# a Git deployment must not overwrite the live configuration or uploads.
+/storage/*
+!/storage/.htaccess
+!/storage/index.html
+/uploads/*
+!/uploads/.htaccess
+!/uploads/index.html
+*.log
+.DS_Store
+/tests/node_modules/
+/tests/package-lock.json
+/tests/pdf-library/node_modules/

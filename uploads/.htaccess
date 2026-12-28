@@ -1,0 +1,11 @@
+# User uploads: served as static files only, never executed.
+Options -Indexes
+<FilesMatch "(?i)\.(php\d?|phtml|phar|pl|py|cgi|sh|svg|html?|shtml|js|mjs)$">
+  Require all denied
+</FilesMatch>
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>

@@ -1,0 +1,11 @@
+{
+  "name": "knz-quotations-tests",
+  "private": true,
+  "description": "End-to-end browser tests for KNZ Quotations. Not part of the deployed application.",
+  "scripts": {
+    "test": "./run.sh"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

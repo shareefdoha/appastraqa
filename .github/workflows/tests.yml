@@ -1,0 +1,67 @@
+name: Tests
+
+# Runs the end-to-end browser suite on every push. Nothing here deploys anything.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  e2e:
+    name: Browser tests (PHP + MariaDB)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    services:
+      db:
+        image: mariadb:10.11
+        env:
+          # Throwaway container that exists only for this job; not a real credential.
+          MARIADB_ROOT_PASSWORD: ci-only-password
+          MARIADB_DATABASE: knz_test
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="healthcheck.sh --connect --innodb_initialized"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=24
+    env:
+      KNZ_TEST_DB_HOST: 127.0.0.1
+      KNZ_TEST_DB_NAME: knz_test
+      KNZ_TEST_DB_USER: root
+      KNZ_TEST_DB_PASS: ci-only-password
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PHP version and required extensions
+        run: |
+          php -v
+          for ext in pdo_mysql mbstring dom curl openssl json; do
+            php -m | grep -qix "$ext" || { echo "Missing PHP extension: $ext"; exit 1; }
+          done
+
+      - name: PHP syntax check
+        run: find . -name '*.php' -not -path './tests/node_modules/*' -print0 | xargs -0 -n1 php -l
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: JavaScript syntax check
+        run: find assets/js -name '*.js' -print0 | xargs -0 -n1 node --check
+
+      - name: Install Playwright
+        working-directory: tests
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Run browser tests
+        run: tests/run.sh

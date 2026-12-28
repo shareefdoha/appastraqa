@@ -1,0 +1,30 @@
+/* Sign-in and one-time installer screens. Uses the workspace palette from app.css. */
+body.auth{min-height:100vh;display:grid;place-items:center;padding:28px 16px;background:linear-gradient(160deg,#12223e,#1b345b)}
+.auth-box{width:min(430px,100%)}
+.auth-box.wide{width:min(720px,100%)}
+.auth-brand{display:flex;align-items:center;justify-content:center;gap:12px;color:#fff;font-weight:800;font-size:22px;letter-spacing:.02em;margin-bottom:22px}
+.auth-brand img{width:48px;height:40px;background:#fff;border-radius:7px;object-fit:contain;padding:2px}
+.auth-brand small{display:block;font-size:9px;letter-spacing:.22em;font-weight:600;color:#aab8d1;margin-top:2px}
+.auth-card{padding:28px 30px}
+.auth-card h1{font-size:21px;letter-spacing:-.03em;margin:0 0 5px;color:#1c3559}
+.auth-card .sub{margin-bottom:20px}
+.auth-card .field{margin-bottom:14px}
+.auth-card .btn.primary{width:100%;margin-top:6px;padding:12px 15px}
+.auth-card h2{font-size:14px;letter-spacing:-.01em;margin:24px 0 4px;color:#1c3559;padding-top:20px;border-top:1px solid var(--line)}
+.auth-card h2:first-of-type{border-top:0;padding-top:0;margin-top:0}
+.auth-card .hint{font-size:11px;color:var(--muted);margin:0 0 14px;line-height:1.6}
+.auth-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.auth-error{padding:11px 15px;border-radius:8px;background:#fdf1f2;border:1px solid #f1cfd3;color:#a32b38;font-size:12px;margin-bottom:18px;line-height:1.6}
+.auth-foot{text-align:center;color:#8fa3c2;font-size:11px;margin-top:18px;line-height:1.7}
+@media(max-width:600px){.auth-grid{grid-template-columns:1fr}.auth-card{padding:22px 20px}}
+/* Compact sign-in / change-password screen (the installer keeps its spacing) */
+.auth-box:not(.wide) .auth-brand{margin-bottom:14px;font-size:20px}
+.auth-box:not(.wide) .auth-brand img{width:42px;height:35px}
+.auth-box:not(.wide) .auth-card{padding:20px 22px}
+.auth-box:not(.wide) .auth-card h1{font-size:19px;margin-bottom:3px}
+.auth-box:not(.wide) .auth-card .sub{margin-bottom:14px;font-size:12px}
+.auth-box:not(.wide) .auth-card .field{margin-bottom:10px;gap:4px}
+.auth-box:not(.wide) .auth-card .field input{padding:8px 10px}
+.auth-box:not(.wide) .auth-card .btn.primary{margin-top:4px;padding:10px 14px}
+.auth-box:not(.wide) .auth-error{padding:8px 12px;margin-bottom:12px}
+.auth-box:not(.wide) .auth-foot{margin-top:12px}

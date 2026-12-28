@@ -1,0 +1,14 @@
+{
+  "name": "knz-pdf-library",
+  "private": true,
+  "description": "Builds assets/vendor/html2pdf.bundle.min.js. Not part of the deployed application.",
+  "dependencies": {
+    "dompurify": "3.5.2",
+    "html2canvas": "1.4.1",
+    "html2pdf.js": "0.14.0",
+    "jspdf": "4.2.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

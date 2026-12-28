@@ -1,0 +1,22 @@
+# KNZ Quotations - Apache / LiteSpeed (Hostinger) rules
+Options -Indexes
+DirectoryIndex index.php
+
+# Never serve internal, hidden or data files (case-insensitive for Windows/macOS).
+<FilesMatch "(?i)(^\.|^error_log$|\.(sql|md|lock|log|ini|sh|bak|json|yml|yaml|tmp|orig|swp)$|~$)">
+  Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Block direct access to private folders even if their own .htaccess is lost.
+  RewriteRule ^(app|storage|tests)(/|$) - [F,L,NC]
+  RewriteRule ^\.git(hub)?(/|$) - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "same-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
