@@ -28,3 +28,5 @@ body.auth{min-height:100vh;display:grid;place-items:center;padding:28px 16px;bac
 .auth-box:not(.wide) .auth-card .btn.primary{margin-top:4px;padding:10px 14px}
 .auth-box:not(.wide) .auth-error{padding:8px 12px;margin-bottom:12px}
 .auth-box:not(.wide) .auth-foot{margin-top:12px}
+.auth-box .auth-brand.astra-brand img{width:200%;height:auto;padding:0;border-radius:0;background:none}
+.auth-brand.astra-brand .astra-logo-crop{width:220px;height:110px}

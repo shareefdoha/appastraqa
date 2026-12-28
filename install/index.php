@@ -181,7 +181,7 @@ knz_headers();
 ?>
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KNZ Quotations · Installation</title><meta name="robots" content="noindex,nofollow"><link rel="icon" href="../<?= knz_e(knz_asset('assets/favicon/favicon.ico')) ?>" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="../<?= knz_e(knz_asset('assets/favicon/favicon-32x32.png')) ?>"><link rel="icon" type="image/png" sizes="16x16" href="../<?= knz_e(knz_asset('assets/favicon/favicon-16x16.png')) ?>"><link rel="apple-touch-icon" href="../<?= knz_e(knz_asset('assets/favicon/apple-touch-icon.png')) ?>"><link rel="stylesheet" href="../<?= knz_e(knz_asset('assets/app.css')) ?>"><link rel="stylesheet" href="../<?= knz_e(knz_asset('assets/auth.css')) ?>"></head>
 <body class="auth"><div class="auth-box wide">
-<div class="auth-brand"><img src="../assets/knz-000.jpg" alt="KNZ"><span>KNZ <small>QUOTATIONS</small></span></div>
+<div class="auth-brand astra-brand"><div class="astra-logo-crop"><img src="../assets/astra-logo.jpeg" alt="Astra Technologies and Services"></div></div>
 <div class="card auth-card">
   <h1>Install KNZ Quotations</h1>
   <p class="sub">One-time setup. After it completes, this screen is locked permanently.</p>
